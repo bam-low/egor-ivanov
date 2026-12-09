@@ -17,7 +17,7 @@ const TEXTS = {
 };
 
 // допустимые значения статистики — всё остальное отбрасываем
-const PAGES = { home: 'Главная', portfolio: 'Портфолио' };
+const PAGES = { home: 'Главная', portfolio: 'Портфолио', projects: 'Новинки', resume: 'Резюме' };
 const SOURCES = { yandex: 'Яндекс', google: 'Google', telegram: 'Telegram', vk: 'ВКонтакте', kwork: 'Kwork', direct: 'напрямую', other: 'другие сайты' };
 const DEVICES = { m: 'Телефон', d: 'Компьютер' };
 const KEEP_DAYS = 400; // сколько хранить дневные счётчики
