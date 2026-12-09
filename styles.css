@@ -1355,3 +1355,223 @@ html.is-locked { overflow: hidden; }
 @media (max-width: 360px) {
   .service h3 { font-size: 18px; }
 }
+
+/* ============ НОВИНКИ И РЕЗЮМЕ ============ */
+/* пункт меню «Новинки» с лаймовой точкой */
+.nav__links a.nav__new { position: relative; }
+.nav__links a.nav__new::after {
+  content: ""; position: absolute; top: 7px; right: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--lime);
+  box-shadow: 0 0 10px rgba(212, 255, 63, .8);
+}
+.footer__links { display: flex; gap: 24px; }
+.nav__links a { white-space: nowrap; }
+/* семь пунктов меню на средних экранах — плотнее */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav { gap: 10px; padding-left: 20px; }
+  .nav__links { gap: 0; }
+  .nav__links a { padding: 9px 11px; font-size: 13px; }
+  .nav__links a.nav__new::after { right: 3px; }
+  .nav__cta { padding: 0 16px; }
+}
+
+/* кнопки под избранными работами: «Смотреть все работы» и «Новинки» */
+.works__more { gap: 12px; flex-wrap: wrap; }
+.works__new { padding: 18px 26px 18px 30px; font-size: 17px; gap: 12px; }
+.works__new-star { color: var(--lime); }
+
+/* ---- страница «Новинки»: паспорта проектов ---- */
+.projects__toc { display: flex; gap: 10px; flex-wrap: wrap; }
+.projects__cup { font-size: 15px; }
+.projects__inline { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; }
+.passport {
+  position: relative; overflow: hidden;
+  margin-top: clamp(28px, 4vw, 48px); padding: clamp(22px, 3.6vw, 52px);
+  border-radius: calc(var(--radius) + 8px);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .012));
+  scroll-margin-top: 100px;
+}
+.passport + .passport { margin-top: clamp(24px, 3vw, 40px); }
+.passport__head { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(14px, 2.4vw, 32px); align-items: start; }
+.passport__num {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.passport__eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.passport__title { font-size: clamp(36px, 5.6vw, 84px); letter-spacing: -.03em; line-height: 1; margin-top: 10px; }
+.passport__lead { max-width: 760px; margin-top: 16px; color: #d6d6de; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; }
+.passport__badge {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--lime); color: var(--bg);
+  font-family: var(--font-display); font-size: 13px; font-weight: 700;
+}
+.passport__badge--win { background: linear-gradient(110deg, #ffe27a, var(--lime)); }
+.passport__badge i { font-style: normal; }
+
+.passport__video { margin: clamp(24px, 3.4vw, 44px) 0 0; }
+.passport__video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: var(--radius); background: #000;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.passport__video figcaption, .passport__example-title { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+.passport__meta {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  margin: clamp(24px, 3vw, 40px) 0 0; overflow: hidden;
+  border-radius: 22px; border: 1px solid var(--line); background: var(--line);
+}
+.passport__meta div { padding: 18px 20px; background: var(--bg-2); }
+.passport__meta dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.passport__meta dd { margin: 8px 0 0; font-weight: 600; line-height: 1.4; }
+
+.passport__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.passport__block { padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radius); border: 1px solid var(--line); background: rgba(255, 255, 255, .025); }
+.passport__block h3 { font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -.01em; }
+.passport__block--mine { border-color: rgba(212, 255, 63, .3); background: linear-gradient(150deg, rgba(212, 255, 63, .08), rgba(124, 92, 255, .06) 60%, rgba(255, 255, 255, .02)); }
+.passport__sub { margin-top: 26px; }
+.passport__text { margin-top: 12px; color: #c9c9d2; line-height: 1.6; }
+.passport__list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.passport__list li { position: relative; padding-left: 22px; color: #c9c9d2; line-height: 1.55; }
+.passport__list li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.passport__list b { color: var(--text); }
+.passport__role { margin-top: 18px; }
+.passport__role p { margin-top: 10px; color: #d6d6de; line-height: 1.6; }
+.passport__role-tag {
+  display: inline-block; padding: 6px 12px; border-radius: 999px;
+  background: var(--lime); color: var(--bg); font-size: 13px; font-weight: 700;
+}
+.passport__role-tag--violet { background: var(--violet); color: #fff; }
+
+.passport__shot { margin: 20px 0 0; }
+.passport__shot--solo { margin-top: 20px; }
+.passport__frame {
+  overflow: hidden; border-radius: 20px;
+  border: 1px solid var(--line); background: var(--bg-2);
+}
+.passport__frame img { display: block; width: 100%; height: auto; }
+.passport__frame .work__bar { position: static; }
+.passport__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.passport__pair .passport__shot { margin-top: 20px; }
+/* два скриншота рядом — одной высоты, обрезаются снизу */
+.passport__pair img { aspect-ratio: 1320 / 700; object-fit: cover; object-position: top; }
+.passport__example { margin-top: 20px; padding: clamp(20px, 2.6vw, 32px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); }
+.passport__example-title { margin: 0; }
+.passport__nums { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.passport__nums li { display: flex; flex-direction: column; gap: 8px; }
+.passport__nums b { font-family: var(--font-display); font-size: clamp(32px, 4.4vw, 60px); line-height: 1; letter-spacing: -.04em; color: var(--lime); }
+.passport__nums small { font-size: .38em; letter-spacing: 0; color: var(--text); }
+.passport__nums span { color: var(--muted); font-size: 15px; }
+.passport__tags { margin-top: 24px; }
+
+/* ---- страница «Резюме» ---- */
+.resume__hero {
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: center;
+  padding: clamp(24px, 4vw, 56px); border-radius: calc(var(--radius) + 8px);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(90% 80% at 85% 50%, rgba(124, 92, 255, .28), transparent 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .012));
+}
+.resume__name { font-size: clamp(44px, 7.4vw, 110px); line-height: .95; letter-spacing: -.04em; margin-top: 14px; }
+.resume__name span { color: var(--lime); }
+.resume__role { margin-top: 18px; font-family: var(--font-display); font-weight: 500; font-size: clamp(16px, 1.6vw, 21px); color: #a996ff; }
+.resume__about { max-width: 640px; margin-top: 16px; color: #d6d6de; font-size: 17px; line-height: 1.6; }
+.resume__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.resume__print { color: var(--text); cursor: pointer; }
+.resume__print-contacts { display: none; } /* видна только в PDF */
+.resume__ava { display: block; justify-self: center; width: min(100%, 380px); }
+.resume__ava img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(124, 92, 255, .45)); }
+.resume__section { margin-top: clamp(48px, 6vw, 88px); }
+.resume__h { display: flex; align-items: baseline; gap: 14px; font-size: clamp(26px, 3.4vw, 46px); letter-spacing: -.02em; margin-bottom: clamp(20px, 2.6vw, 32px); }
+.resume__h span { font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+
+.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.win { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); }
+.win__big { font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 46px); line-height: 1; letter-spacing: -.04em; }
+.win--lime { border-color: rgba(212, 255, 63, .35); background: linear-gradient(150deg, rgba(212, 255, 63, .12), rgba(124, 92, 255, .08) 70%); }
+.win--lime .win__big { color: var(--lime); }
+.win__name { font-weight: 700; }
+.win__text { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+.rproj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rproj__card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 28px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .012));
+  transition: transform .4s var(--ease), border-color .3s;
+}
+.rproj__card:hover { transform: translateY(-4px); border-color: rgba(212, 255, 63, .4); }
+.rproj__meta { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rproj__meta i { font-style: normal; color: var(--lime); }
+.rproj__title { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.02em; }
+.rproj__card p { color: #c9c9d2; line-height: 1.55; }
+.rproj__roles { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; color: #c9c9d2; font-size: 15px; line-height: 1.5; }
+.rproj__roles b { color: var(--text); }
+.rproj__more { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--lime); }
+.rproj__card .arrow { display: inline-block; transition: transform .4s var(--ease); }
+.rproj__card:hover .arrow { transform: translateX(4px); }
+
+.resume__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 60px); }
+.skills, .edu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.skills li, .edu li { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.skills b, .edu b { font-size: 18px; }
+.skills span, .edu span { color: #c9c9d2; line-height: 1.5; }
+.edu i { font-style: normal; font-size: 13px; color: var(--lime); }
+
+@media (max-width: 1100px) {
+  .wins { grid-template-columns: 1fr 1fr; }
+  .rproj { grid-template-columns: 1fr; }
+  .passport__meta { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .nav__links a.nav__new::after { top: 50%; right: auto; left: 104px; margin-top: -3px; }
+  .passport__head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 12px; }
+  .passport__num { width: 44px; height: 44px; font-size: 13px; }
+  .passport__badge { margin-left: auto; padding: 8px 14px; font-size: 12px; }
+  .passport__heading { order: 3; flex-basis: 100%; }
+  .passport__grid, .passport__pair, .resume__cols { grid-template-columns: 1fr; }
+  .resume__hero { grid-template-columns: 1fr; }
+  .resume__ava { grid-row: 1; width: min(60%, 240px); }
+}
+@media (max-width: 560px) {
+  .passport__meta { grid-template-columns: 1fr; }
+  .passport__nums { grid-template-columns: 1fr; }
+  .wins { grid-template-columns: 1fr; }
+  .resume__actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* печать резюме (кнопка «Сохранить в PDF»): светлый лист без меню и анимаций */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .nav, .cursor, .crumbs, .footer, .portfolio__cta, .resume__actions, .resume__ava, .rproj__more { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .portfolio .section:first-child { padding-top: 0; }
+  .resume__hero, .win, .rproj__card { background: none !important; border-color: #ccc !important; }
+  .resume__hero { grid-template-columns: 1fr; padding: 0; border: 0; }
+  .resume__name span, .win--lime .win__big, .rproj__meta i, .edu i { color: #4a2fd0 !important; }
+  .resume__role { color: #4a2fd0; }
+  .resume__about, .win__text, .rproj__card p, .rproj__roles, .skills span, .edu span, .resume__h span, .rproj__meta { color: #333 !important; }
+  .rproj__roles b, .skills b, .edu b, .win__name { color: #111 !important; }
+  .skills, .edu, .skills li, .edu li, .rproj__roles { border-color: #ccc !important; }
+  .resume__section { margin-top: 22px; }
+  .resume__h { break-after: avoid; }
+  .resume__print-contacts { display: block !important; margin-top: 12px; font-weight: 600; color: #111; }
+  .wins, .rproj { gap: 10px; }
+  .win, .rproj__card { padding: 14px; break-inside: avoid; }
+  .resume__cols { grid-template-columns: 1fr 1fr; }
+}
+/* строка со ссылкой на резюме в «Обо мне» */
+.about__resume { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; margin-top: 24px; color: var(--muted); font-size: 17px; }
+.about__resume .btn { padding: 12px 20px; font-size: 15px; }
